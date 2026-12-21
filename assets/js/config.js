@@ -1,7 +1,5 @@
 // ===== Site configuration — edit this file only =====
 window.SITE = {
-  // Web3Forms PUBLIC access key (safe in browser code).
-  // Configure your key at https://web3forms.com
   web3formsKey: "USER_WILL_CONFIGURE_THIS",
 
   email: "akash.p8869@gmail.com",
@@ -13,8 +11,8 @@ window.SITE = {
     "GenAI Engineer"
   ],
 
-  // Local PDFs inside assets/documents/ — exact repo filenames
-    resumes: [
+  // Primary resume first -> Backend Applied AI Engineer
+  resumes: [
     {
       title: "Backend Applied AI Engineer",
       desc: "3.4+ years — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
@@ -42,9 +40,7 @@ window.SITE = {
     }
   ],
 
-  // Constrained to Backend Applied AI Engineer profile
-  // (Classical ML remains in the downloadable AI/ML Engineer resume, not in on-page skills)
-  // Frontend & Mobile kept as requested
+  // 8 categories -> exact 3x3 bento on desktop (first card spans 2 cols)
   skills: {
     "Programming & Backend": [
       "Python",
@@ -114,7 +110,6 @@ window.SITE = {
       "RBAC"
     ],
 
-    // Kept as requested
     "Frontend & Mobile": [
       "React Native",
       "React.js",
@@ -134,6 +129,7 @@ window.SITE = {
     ]
   },
 
+  // 7 projects -> first featured spans full width, remaining 6 align in 3x2 rows
   projects: [
     {
       name: "Veyora Support — AI-Powered Appliance Support (Live Demo)",

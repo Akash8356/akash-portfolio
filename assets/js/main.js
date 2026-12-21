@@ -48,18 +48,17 @@
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Rotator (single instance — prevents flicker) ---------- */
+  /* ---------- Rotator (single instance) ---------- */
   const rotEl = $("#rotator");
   const roles = Array.isArray(S.roles) && S.roles.length
     ? S.roles
-    : ["AI/ML Engineer", "Applied AI Engineer", "GenAI Engineer", "Python Backend Engineer"];
+    : ["Backend Applied AI Engineer", "Python Backend Engineer", "Applied AI Engineer", "GenAI Engineer"];
 
   if (rotEl && !window.__akashRotatorStarted) {
     window.__akashRotatorStarted = true;
     let roleIdx = 0;
     let charIdx = 0;
     let deleting = false;
-    let timer = null;
 
     const tick = () => {
       const word = roles[roleIdx % roles.length];
@@ -69,33 +68,31 @@
         rotEl.textContent = word.slice(0, charIdx);
         if (charIdx >= word.length) {
           deleting = true;
-          timer = setTimeout(tick, 1700);
-          return;
+          return setTimeout(tick, 1700);
         }
-        timer = setTimeout(tick, 48);
+        return setTimeout(tick, 48);
       } else {
         charIdx -= 1;
         rotEl.textContent = word.slice(0, Math.max(0, charIdx));
         if (charIdx <= 0) {
           deleting = false;
           roleIdx += 1;
-          timer = setTimeout(tick, 260);
-          return;
+          return setTimeout(tick, 260);
         }
-        timer = setTimeout(tick, 22);
+        return setTimeout(tick, 22);
       }
     };
 
     rotEl.textContent = "";
-    timer = setTimeout(tick, 500);
+    setTimeout(tick, 500);
   }
 
-  /* ---------- Render Skills ---------- */
+  /* ---------- Render Skills (8 cards -> first spans 2 cols => exact 3x3 bento) ---------- */
   const skillsGrid = $("#skills-grid");
   if (skillsGrid && S.skills && !skillsGrid.dataset.rendered) {
     skillsGrid.dataset.rendered = "1";
-    skillsGrid.innerHTML = Object.entries(S.skills).map(([category, items]) => {
-      const wide = category.toLowerCase().includes("programming") ? " span-2" : "";
+    skillsGrid.innerHTML = Object.entries(S.skills).map(([category, items], idx) => {
+      const wide = idx === 0 ? " span-2" : "";
       return `
         <article class="card skill-card${wide}">
           <div class="skill-card-head">
@@ -133,19 +130,21 @@
       ? S.projects
       : S.projects.filter((p) => classifyProject(p) === filter);
 
-    projectsGrid.innerHTML = list.map((project) => {
+    projectsGrid.innerHTML = list.map((project, idx) => {
+      const isWide = filter === "all" && idx === 0 ? " is-wide" : "";
+
       const flows = [project.flow, project.flow2]
         .filter(Boolean)
-        .map((flow, idx) => `
+        .map((flow, fIdx) => `
           <div class="flow">
-            <span class="flow-label">${idx === 0 ? "Pipeline" : "Voice Flow"}</span>
+            <span class="flow-label">${fIdx === 0 ? "Pipeline" : "Voice Flow"}</span>
             ${flow.map((step, i) => `${i ? "<i>→</i>" : ""}<span>${step}</span>`).join("")}
           </div>
         `)
         .join("");
 
       return `
-        <article class="card project-card${project.feature ? " feature-card" : ""}">
+        <article class="card project-card${project.feature ? " feature-card" : ""}${isWide}">
           <div class="project-top">
             <div class="domain">${project.domain || ""}</div>
             ${project.feature ? '<span class="tag feature-tag">Featured</span>' : ""}
@@ -190,24 +189,28 @@
     });
   });
 
-  /* ---------- Render Resumes ---------- */
+  /* ---------- Render Resumes (5 cards: primary spans 2 cols => exact 2 rows of 3) ---------- */
   const resumeGrid = $("#resume-grid");
   if (resumeGrid && Array.isArray(S.resumes) && !resumeGrid.dataset.rendered) {
     resumeGrid.dataset.rendered = "1";
-    resumeGrid.innerHTML = S.resumes.map((resume, idx) => `
-      <article class="card resume-card${idx === 0 ? " primary-resume" : ""}">
-        <div class="resume-top">
-          <span class="tag">${idx === 0 ? "Primary Resume" : "Role Resume"}</span>
-        </div>
-        <h3>${resume.title}</h3>
-        <p class="meta">${resume.desc || ""}</p>
-        <div class="btns card-btns">
-          <a class="btn ${idx === 0 ? "btn-primary" : ""}" href="${resume.file}" target="_blank" rel="noopener">
-            View / Download PDF
-          </a>
-        </div>
-      </article>
-    `).join("");
+    resumeGrid.innerHTML = S.resumes.map((resume, idx) => {
+      const primary = idx === 0;
+      const wide = primary ? " is-wide" : "";
+      return `
+        <article class="card resume-card${primary ? " primary-resume" : ""}${wide}">
+          <div class="resume-top">
+            <span class="tag">${primary ? "Primary Resume" : "Role Resume"}</span>
+          </div>
+          <h3>${resume.title}</h3>
+          <p class="meta">${resume.desc || ""}</p>
+          <div class="btns card-btns">
+            <a class="btn ${primary ? "btn-primary" : ""}" href="${resume.file}" target="_blank" rel="noopener">
+              View / Download PDF
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
   }
 
   /* ---------- KPI Counters ---------- */
