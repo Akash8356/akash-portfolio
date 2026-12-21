@@ -8,32 +8,31 @@ window.SITE = {
 
   roles: [
     "Backend Applied AI Engineer",
-    "AI/ML Engineer",
-    "GenAI Engineer",
-    "Python Backend Engineer",
-    "Full-Stack AI Engineer"
+    "AI/ML Engineer · Classical ML & scikit-learn",
+    "GenAI Engineer · RAG & LangGraph",
+    "Python Backend Engineer · Django & FastAPI"
   ],
 
-  // Local resumes inside assets/documents/ — exact filenames matching repo
+  // Exact local PDF filenames inside assets/documents/
   resumes: [
     {
       title: "Backend Applied AI Engineer",
-      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
+      desc: "3.4+ years — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
       file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
     },
     {
       title: "AI/ML Engineer",
-      desc: "3.4+ years experience — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
+      desc: "3.4+ years — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
       file: "assets/documents/AI_ML_Engineer_Akash_Prajapati.pdf"
     },
     {
       title: "GenAI Engineer",
-      desc: "3.4+ years experience — RAG architecture, LLM applications, LangGraph, tool calling, multi-agent workflows, embeddings, voice AI and LLM evaluation.",
+      desc: "3.4+ years — RAG architecture, LLM applications, LangGraph, tool calling, multi-agent workflows, embeddings, voice AI and LLM evaluation.",
       file: "assets/documents/GenAI_Engineer_Akash_Prajapati.pdf"
     },
     {
       title: "Python Backend Engineer",
-      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery, Keycloak and enterprise integrations.",
+      desc: "3.4+ years — Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery, Keycloak and enterprise integrations.",
       file: "assets/documents/Python_Backend_Engineer_Akash_Prajapati.pdf"
     },
     {
@@ -44,7 +43,7 @@ window.SITE = {
   ],
 
   skills: {
-    "Machine Learning & Classical ML": [
+    "Machine Learning": [
       "Supervised Learning",
       "Regression",
       "Classification",
@@ -134,7 +133,7 @@ window.SITE = {
       "GitHub"
     ],
 
-    // Kept unchanged — React Native / JavaScript experience preserved
+    // Kept intact — React Native / JavaScript experience
     "Frontend & Mobile": [
       "React Native",
       "React.js",
@@ -158,13 +157,14 @@ window.SITE = {
 
   projects: [
     {
-      name: "Voice-Enabled RAG Assistant & Multi-Agent Workflows",
+      name: "Veyora Support — AI-Powered Appliance Support (Live Demo)",
       feature: true,
-      domain: "Applied AI · Voice AI & Knowledge Retrieval",
+      domain: "Applied AI · Voice AI, RAG & Multi-Agent Support",
+      demo: "https://veyora-frontend-0zug.onrender.com/",
 
-      problem: "Help users get context-grounded answers from a product knowledge base through voice interactions.",
+      problem: "Help customers get context-grounded answers about orders, warranties and claims through natural voice interactions without manual lookup.",
 
-      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking (500 words, 20-word overlap), Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval with dynamic thresholding, LangGraph conditional routing with query rephrasing and fallback. Built LangGraph multi-agent workflows for customer verification, order enquiries and claims with LLM tool calling to backend APIs. Integrated Whisper, GPT-4 and ElevenLabs for STT, response generation and TTS; implemented PII redaction, structured output validation and prompt-injection detection; used LangSmith for tracing and monitoring.",
+      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking, Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval, LangGraph conditional routing with query rephrasing and fallback. Built LangGraph multi-agent workflows for customer verification, order enquiries and claims with LLM tool calling to backend APIs. Integrated Whisper, GPT-4 and ElevenLabs for STT, response generation and TTS; implemented PII redaction, structured output validation and prompt-injection detection; used LangSmith for tracing and Ragas for evaluation.",
 
       flow: [
         "Knowledge documents",
@@ -199,7 +199,7 @@ window.SITE = {
         "Ragas"
       ],
 
-      out: "Achieved 2–3 second average response time and reduced manual customer-support effort by approximately 30%; evaluated ~5,000 test cases using Ragas, achieving ~87% average accuracy."
+      out: "Achieved 2–3 second average response time and reduced manual customer-support effort by approximately 30%; evaluated ~5,000 test cases using Ragas, achieving ~87% average accuracy. Live playground includes 20 customers, 5 products, 21 orders and 19 warranties."
     },
 
     {
@@ -256,6 +256,16 @@ window.SITE = {
       problem: "Practice end-to-end classical ML lifecycle — from preprocessing and training to serialisation and API serving.",
 
       mine: "Developed and evaluated classical ML models using scikit-learn with train-test splitting, feature scaling and cross-validation. Compared Linear Regression, Logistic Regression, Ridge and Lasso; serialised trained models with Pickle and served predictions through a FastAPI endpoint.",
+
+      flow: [
+        "Dataset & Preprocessing",
+        "Feature Scaling",
+        "Train-Test Split / CV",
+        "Linear / Logistic / Ridge / Lasso",
+        "Model Evaluation",
+        "Pickle Serialisation",
+        "FastAPI Endpoint"
+      ],
 
       stack: [
         "Python",
