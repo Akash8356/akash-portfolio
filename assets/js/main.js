@@ -1,38 +1,312 @@
-(function(){
-  var S=window.SITE,$=function(s,r){return(r||document).querySelector(s)};
-  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  // Skills
-  var sk=$("#skills-grid");Object.keys(S.skills).forEach(function(k){var c=el("div","card reveal","<h3>"+esc(k)+"</h3>");var t=el("div","tags");S.skills[k].forEach(function(s){t.appendChild(el("span","tag",esc(s)))});c.appendChild(t);sk.appendChild(c)});
-  // Projects
-  var pg=$("#projects-grid");S.projects.forEach(function(p){
-    var h="<h3>"+esc(p.name)+"</h3><div class=meta>"+esc(p.domain)+"</div><ul><li><strong>Problem:</strong> "+esc(p.problem)+"</li><li><strong>My contribution:</strong> "+esc(p.mine)+"</li></ul>";
-    [p.flow,p.flow2].forEach(function(f,i){if(f)h+='<div class=flow role=img aria-label="'+(i?"Second":"Main")+' pipeline: '+esc(f.join(", "))+'">'+f.map(function(x){return"<span>"+esc(x)+"</span>"}).join("<i>→</i>")+"</div>"});
-    h+="<ul><li><strong>Outcome:</strong> "+esc(p.out)+"</li></ul><div class=tags>"+p.stack.map(function(x){return"<span class=tag>"+esc(x)+"</span>"}).join("")+"</div>";
-    var c=el("article","card reveal"+(p.feature?" feature":""),h);if(p.feature)c.style.gridColumn="1/-1";pg.appendChild(c)});
-  // Resumes
-  var rg=$("#resume-grid");S.resumes.forEach(function(r){rg.appendChild(el("div","card reveal","<h3>"+esc(r.title)+"</h3><p class=meta>"+esc(r.desc)+'</p><div class=btns><a class="btn primary" href="'+r.file+'" target=_blank rel=noopener>View PDF</a><a class=btn href="'+r.file+'" download>Download</a></div>'))});
-  var hr=$("#hero-resume");if(hr)hr.href=S.resumes[0].file;
-  // Rotating role
-  var rt=$("#rotator"),ri=0,ci=0,del=false,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function type(){var w=S.roles[ri],d=80;
-    if(!del){ci++;rt.textContent=w.slice(0,ci);if(ci===w.length){del=true;d=1600}}
-    else{ci--;rt.textContent=w.slice(0,ci);d=40;if(ci===0){del=false;ri=(ri+1)%S.roles.length;d=350}}
-    setTimeout(type,d)}
-  if(rm)rt.textContent=S.roles[0];else type();
-  // Theme
-  var root=document.documentElement,tb=$("#theme");
-  try{var t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
-  tb.onclick=function(){var n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;tb.setAttribute("aria-pressed",n==="light");try{localStorage.setItem("theme",n)}catch(e){}};
-  // Mobile menu
-  var m=$("#menu"),ul=$("#nav-list");m.onclick=function(){var o=ul.classList.toggle("open");m.setAttribute("aria-expanded",o)};
-  ul.addEventListener("click",function(e){if(e.target.tagName==="A"){ul.classList.remove("open");m.setAttribute("aria-expanded","false")}});
-  // Progress + back to top
-  var bar=$("#progress"),top=$("#top");
-  function sc(){var h=document.documentElement,y=h.scrollTop,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?y/max*100:0)+"%";top.classList.toggle("show",y>600)}
-  addEventListener("scroll",sc,{passive:true});sc();top.onclick=function(){scrollTo({top:0,behavior:rm?"auto":"smooth"})};
-  // Reveal
-  var els=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add("in")});
-  $("#year").textContent=new Date().getFullYear();
+// ===== Portfolio main script =====
+(function () {
+  const S = window.SITE || {};
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Theme ---------- */
+  const rootEl = document.documentElement;
+  const savedTheme = localStorage.getItem("ap-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    rootEl.setAttribute("data-theme", savedTheme);
+  }
+  const themeBtn = $("#theme");
+  const syncTheme = () => {
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(rootEl.getAttribute("data-theme") === "light"));
+    }
+  };
+  syncTheme();
+  themeBtn?.addEventListener("click", () => {
+    const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+    rootEl.setAttribute("data-theme", next);
+    localStorage.setItem("ap-theme", next);
+    syncTheme();
+  });
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $("#menu");
+  const navList = $("#nav-list");
+  const closeMenu = () => {
+    navList?.classList.remove("open");
+    menuBtn?.setAttribute("aria-expanded", "false");
+  };
+  menuBtn?.addEventListener("click", () => {
+    const open = navList?.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+  $$("#nav-list a").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("click", (e) => {
+    if (!navList?.classList.contains("open")) return;
+    if (!e.target.closest("header.nav")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  /* ---------- Year ---------- */
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Rotator (single instance — prevents flicker) ---------- */
+  const rotEl = $("#rotator");
+  const roles = Array.isArray(S.roles) && S.roles.length
+    ? S.roles
+    : ["AI/ML Engineer", "Applied AI Engineer", "GenAI Engineer", "Python Backend Engineer"];
+
+  if (rotEl && !window.__akashRotatorStarted) {
+    window.__akashRotatorStarted = true;
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let timer = null;
+
+    const tick = () => {
+      const word = roles[roleIdx % roles.length];
+
+      if (!deleting) {
+        charIdx += 1;
+        rotEl.textContent = word.slice(0, charIdx);
+        if (charIdx >= word.length) {
+          deleting = true;
+          timer = setTimeout(tick, 1700);
+          return;
+        }
+        timer = setTimeout(tick, 48);
+      } else {
+        charIdx -= 1;
+        rotEl.textContent = word.slice(0, Math.max(0, charIdx));
+        if (charIdx <= 0) {
+          deleting = false;
+          roleIdx += 1;
+          timer = setTimeout(tick, 260);
+          return;
+        }
+        timer = setTimeout(tick, 22);
+      }
+    };
+
+    rotEl.textContent = "";
+    timer = setTimeout(tick, 500);
+  }
+
+  /* ---------- Render Skills ---------- */
+  const skillsGrid = $("#skills-grid");
+  if (skillsGrid && S.skills && !skillsGrid.dataset.rendered) {
+    skillsGrid.dataset.rendered = "1";
+    skillsGrid.innerHTML = Object.entries(S.skills).map(([category, items]) => {
+      const wide = category.toLowerCase().includes("programming") ? " span-2" : "";
+      return `
+        <article class="card skill-card${wide}">
+          <div class="skill-card-head">
+            <h3>${category}</h3>
+            <span class="skill-count">${items.length}</span>
+          </div>
+          <ul class="skill-list">
+            ${items.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </article>
+      `;
+    }).join("");
+  }
+
+  /* ---------- Projects ---------- */
+  const projectsGrid = $("#projects-grid");
+
+  const classifyProject = (project) => {
+    const text = `${project.name || ""} ${project.domain || ""} ${(project.stack || []).join(" ")}`.toLowerCase();
+    if (text.includes("machine learning") && !text.includes("generative")) return "ml";
+    if (
+      text.includes("applied ai") ||
+      text.includes("rag") ||
+      text.includes("voice") ||
+      text.includes("git")
+    ) return "ai";
+    return "backend";
+  };
+
+  const renderProjects = (filter = "all") => {
+    if (!projectsGrid || !Array.isArray(S.projects)) return;
+    projectsGrid.dataset.rendered = "1";
+
+    const list = filter === "all"
+      ? S.projects
+      : S.projects.filter((p) => classifyProject(p) === filter);
+
+    projectsGrid.innerHTML = list.map((project) => {
+      const flows = [project.flow, project.flow2]
+        .filter(Boolean)
+        .map((flow, idx) => `
+          <div class="flow">
+            <span class="flow-label">${idx === 0 ? "Pipeline" : "Voice Flow"}</span>
+            ${flow.map((step, i) => `${i ? "<i>→</i>" : ""}<span>${step}</span>`).join("")}
+          </div>
+        `)
+        .join("");
+
+      return `
+        <article class="card project-card${project.feature ? " feature-card" : ""}">
+          <div class="project-top">
+            <div class="domain">${project.domain || ""}</div>
+            ${project.feature ? '<span class="tag feature-tag">Featured</span>' : ""}
+          </div>
+
+          <h3>${project.name || ""}</h3>
+
+          ${project.problem ? `<p class="problem"><strong>Problem</strong>${project.problem}</p>` : ""}
+          ${project.mine ? `<p class="mine"><strong>Contribution</strong>${project.mine}</p>` : ""}
+          ${flows}
+          ${project.out ? `<div class="outcome"><strong>Impact</strong>${project.out}</div>` : ""}
+
+          ${project.stack ? `
+            <div class="tags stack-tags">
+              ${project.stack.map((tech) => `<span class="tag">${tech}</span>`).join("")}
+            </div>
+          ` : ""}
+
+          ${project.demo ? `
+            <div class="btns card-btns">
+              <a class="btn btn-primary btn-small" href="${project.demo}" target="_blank" rel="noopener">
+                Try Live Demo
+              </a>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+  };
+
+  renderProjects("all");
+
+  $$("#project-filters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$("#project-filters .filter-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderProjects(btn.dataset.filter || "all");
+    });
+  });
+
+  /* ---------- Render Resumes ---------- */
+  const resumeGrid = $("#resume-grid");
+  if (resumeGrid && Array.isArray(S.resumes) && !resumeGrid.dataset.rendered) {
+    resumeGrid.dataset.rendered = "1";
+    resumeGrid.innerHTML = S.resumes.map((resume, idx) => `
+      <article class="card resume-card${idx === 0 ? " primary-resume" : ""}">
+        <div class="resume-top">
+          <span class="tag">${idx === 0 ? "Primary Resume" : "Role Resume"}</span>
+        </div>
+        <h3>${resume.title}</h3>
+        <p class="meta">${resume.desc || ""}</p>
+        <div class="btns card-btns">
+          <a class="btn ${idx === 0 ? "btn-primary" : ""}" href="${resume.file}" target="_blank" rel="noopener">
+            View / Download PDF
+          </a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  /* ---------- KPI Counters ---------- */
+  const counters = $$("[data-counter]");
+  const animateCounter = (el) => {
+    if (el.dataset.counted) return;
+    el.dataset.counted = "1";
+
+    const target = parseFloat(el.dataset.counter);
+    const decimals = parseInt(el.dataset.decimal || "0", 10);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const duration = 900;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = (target * eased).toFixed(decimals);
+      el.textContent = `${prefix}${value}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if (counters.length) {
+    if ("IntersectionObserver" in window) {
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      counters.forEach((counter) => counterObserver.observe(counter));
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  const revealEls = $$(".reveal");
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("in"));
+    }
+  }
+
+  /* ---------- Scroll progress + active nav + back-to-top ---------- */
+  const progressBar = $("#progress");
+  const topBtn = $("#top");
+  const navLinks = $$("#nav-list a");
+  const sections = $$("main section[id]");
+
+  const onScroll = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (progressBar) {
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }
+
+    if (topBtn) {
+      topBtn.classList.toggle("show", scrollTop > 420);
+    }
+
+    let currentId = "";
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= 120) {
+        currentId = section.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  topBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 })();

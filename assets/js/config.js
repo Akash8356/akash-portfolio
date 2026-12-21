@@ -8,22 +8,22 @@ window.SITE = {
 
   roles: [
     "Backend Applied AI Engineer",
-    "AI/ML Engineer · Classical ML & scikit-learn",
-    "GenAI Engineer · RAG & LangGraph",
-    "Python Backend Engineer · Django & FastAPI"
+    "Python Backend Engineer",
+    "Applied AI Engineer",
+    "GenAI Engineer"
   ],
 
-  // Exact local PDF filenames inside assets/documents/
+  // Local PDFs inside assets/documents/ — exact repo filenames
   resumes: [
-    {
-      title: "Backend Applied AI Engineer",
-      desc: "3.4+ years — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
-      file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
-    },
     {
       title: "AI/ML Engineer",
       desc: "3.4+ years — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
       file: "assets/documents/AI_ML_Engineer_Akash_Prajapati.pdf"
+    },
+    {
+      title: "Backend Applied AI Engineer",
+      desc: "3.4+ years — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
+      file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
     },
     {
       title: "GenAI Engineer",
@@ -42,98 +42,79 @@ window.SITE = {
     }
   ],
 
+  // Constrained to Backend Applied AI Engineer profile
+  // (Classical ML remains in the downloadable AI/ML Engineer resume, not in on-page skills)
+  // Frontend & Mobile kept as requested
   skills: {
-    "Machine Learning": [
-      "Supervised Learning",
-      "Regression",
-      "Classification",
-      "Linear Regression",
-      "Logistic Regression",
-      "Ridge & Lasso Regularisation",
-      "scikit-learn",
-      "Data Preprocessing",
-      "Feature Engineering",
-      "Train-Test Split",
-      "Cross-Validation",
-      "Feature Scaling",
-      "Model Evaluation",
-      "Model Serialisation (Pickle)",
-      "Model Deployment"
+    "Programming & Backend": [
+      "Python",
+      "SQL",
+      "Django",
+      "Django REST Framework (DRF)",
+      "FastAPI",
+      "Django ORM",
+      "REST APIs",
+      "Microservices",
+      "Distributed Systems",
+      "Event-Driven Architecture"
     ],
 
-    "Generative AI & LLM Systems": [
+    "Applied AI & GenAI": [
       "Generative AI",
       "LLMs",
       "RAG",
-      "Prompt Engineering",
-      "OpenAI APIs",
-      "GPT-4",
       "LangGraph",
-      "Tool Calling",
       "Multi-Agent Systems",
-      "LangSmith",
+      "Tool Calling",
+      "Prompt Engineering",
+      "Semantic Retrieval",
+      "Text Embeddings",
+      "Cosine Similarity",
+      "Sentence Transformers",
+      "ChromaDB",
+      "Whisper",
+      "GPT-4",
+      "ElevenLabs",
+      "Guardrails"
+    ],
+
+    "AI Evaluation & Reliability": [
       "Ragas",
       "LLM Evaluation",
-      "Guardrails",
+      "LangSmith",
+      "LLM Observability",
       "PII Redaction",
       "Structured Output Validation",
       "Prompt-Injection Detection"
     ],
 
-    "AI & Semantic Search": [
-      "Semantic Retrieval",
-      "Text Embeddings",
-      "Cosine Similarity",
-      "Query Rewriting",
-      "Recursive Chunking",
-      "Sentence Transformers",
-      "ChromaDB",
-      "Whisper",
-      "ElevenLabs",
-      "Code Summarisation"
-    ],
-
-    "Programming & Backend": [
-      "Python",
-      "SQL",
-      "Django",
-      "Django REST Framework",
-      "FastAPI",
-      "REST APIs",
-      "Microservices",
-      "Django ORM"
-    ],
-
     "Databases & Messaging": [
       "PostgreSQL",
       "Redis",
-      "Celery",
-      "Apache Kafka"
-    ],
-
-    "Auth & Integrations": [
-      "Keycloak",
-      "JWT",
-      "OAuth 2.0",
-      "OTP Verification",
-      "RBAC",
-      "API Design",
-      "OpenAPI 3.0",
-      "Swagger",
-      "Payment Gateway Integration",
-      "Third-Party API Integration"
+      "Apache Kafka",
+      "Celery"
     ],
 
     "Cloud & DevOps": [
-      "AWS S3",
-      "AWS RDS",
-      "AWS EC2",
+      "AWS (RDS, S3, EC2)",
       "Docker",
       "Git",
       "GitHub"
     ],
 
-    // Kept intact — React Native / JavaScript experience
+    "API, Auth & Integrations": [
+      "API Design",
+      "OpenAPI 3.0",
+      "Swagger",
+      "Third-Party API Integration",
+      "Keycloak",
+      "JWT",
+      "OAuth 2.0",
+      "OTP Verification",
+      "RBAC"
+    ],
+
+    // Kept as requested
     "Frontend & Mobile": [
       "React Native",
       "React.js",
@@ -145,12 +126,10 @@ window.SITE = {
       "Axios"
     ],
 
-    "Tools & Concepts": [
-      "Swagger/OpenAPI",
+    "Engineering Practices": [
       "OOP",
       "Database Design",
       "Query Optimisation",
-      "System Design",
       "Agile"
     ]
   },
@@ -256,16 +235,6 @@ window.SITE = {
       problem: "Practice end-to-end classical ML lifecycle — from preprocessing and training to serialisation and API serving.",
 
       mine: "Developed and evaluated classical ML models using scikit-learn with train-test splitting, feature scaling and cross-validation. Compared Linear Regression, Logistic Regression, Ridge and Lasso; serialised trained models with Pickle and served predictions through a FastAPI endpoint.",
-
-      flow: [
-        "Dataset & Preprocessing",
-        "Feature Scaling",
-        "Train-Test Split / CV",
-        "Linear / Logistic / Ridge / Lasso",
-        "Model Evaluation",
-        "Pickle Serialisation",
-        "FastAPI Endpoint"
-      ],
 
       stack: [
         "Python",
