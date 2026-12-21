@@ -1,4 +1,3 @@
-
 // ===== Site configuration — edit this file only =====
 window.SITE = {
   // Web3Forms PUBLIC access key (safe in browser code).
@@ -8,27 +7,28 @@ window.SITE = {
   email: "akash.p8869@gmail.com",
 
   roles: [
+    "Backend Applied AI Engineer",
     "Python Backend Engineer",
     "Applied AI Engineer",
-    "GenAI Engineer",
-    "AI Systems Developer"
+    "GenAI Engineer"
   ],
 
-  // Resume order: Applied AI → Backend → GenAI → Full-Stack AI
+  // Resume order: Backend Applied AI (primary) → Python Backend → GenAI → Full-Stack AI
+  // All files are local inside assets/documents/ — no Google Drive URLs.
   resumes: [
     {
-      title: "Applied AI Engineer",
-      desc: "Applied AI engineering with Python backend experience, RAG pipelines, LLM integrations, semantic search, image embeddings and production AI applications.",
-      file: "assets/documents/Akash_Prajapati_Applied_AI_Engineer_Resume_14_Nov_2026.pdf"
+      title: "Backend Applied AI Engineer",
+      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
+      file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
     },
     {
       title: "Python Backend Engineer",
-      desc: "Backend engineering with Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery and enterprise integrations.",
+      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery and enterprise integrations.",
       file: "assets/documents/Akash_Prajapati_Python_Backend_Engineer_Resume_14_Nov_2026.pdf"
     },
     {
       title: "GenAI Engineer",
-      desc: "Generative AI engineering focused on RAG architecture, LLM applications, LangChain, LangGraph, semantic retrieval, embeddings, vector databases, voice AI and LLM evaluation.",
+      desc: "3.4+ years experience — RAG architecture, LLM applications, LangGraph, tool calling, multi-agent workflows, embeddings, voice AI and LLM evaluation.",
       file: "assets/documents/Akash_Prajapati_GenAI_Engineer_Resume_14_Nov_2026.pdf"
     },
     {
@@ -54,21 +54,23 @@ window.SITE = {
       "RAG",
       "Prompt Engineering",
       "OpenAI APIs",
-      "LangChain",
+      "GPT-4",
       "LangGraph",
+      "Tool Calling",
+      "Multi-Agent Systems",
       "LangSmith",
+      "Ragas",
       "Semantic Retrieval",
       "Sentence Transformers",
       "Text Embeddings",
-      "Image Embeddings",
       "ChromaDB",
       "Whisper",
       "ElevenLabs",
       "Guardrails",
-      "Tool Calling",
-      "LLM Harnessing",
       "LLM Evaluation",
-      "Response Validation"
+      "PII Redaction",
+      "Structured Output Validation",
+      "Prompt-Injection Detection"
     ],
 
     "Databases & Messaging": [
@@ -85,20 +87,21 @@ window.SITE = {
       "OAuth 2.0",
       "OTP Verification",
       "RBAC",
+      "API Design",
+      "OpenAPI 3.0",
+      "Swagger",
       "Payment Gateway Integration",
-      "Third-Party APIs"
+      "Third-Party API Integration"
     ],
 
     "Cloud & DevOps": [
       "AWS S3",
       "AWS RDS",
       "AWS EC2",
-      "AWS ELB",
-      "Docker",
-      "Kubernetes (fundamentals)",
-      "Grafana"
+      "Docker"
     ],
 
+    // Kept unchanged as requested — React Native / JavaScript experience
     "Frontend & Mobile": [
       "React Native",
       "React.js",
@@ -116,7 +119,7 @@ window.SITE = {
       "Swagger/OpenAPI",
       "OOP",
       "Database Design",
-      "Query Optimization",
+      "Query Optimisation",
       "System Design",
       "Agile"
     ]
@@ -124,13 +127,13 @@ window.SITE = {
 
   projects: [
     {
-      name: "Hindi Voice-Enabled RAG Assistant",
+      name: "Voice-Enabled RAG Assistant & Multi-Agent Workflows",
       feature: true,
       domain: "Applied AI · Voice AI & Knowledge Retrieval",
 
-      problem: "Help users get context-grounded answers from a product knowledge base through Hindi voice interactions.",
+      problem: "Help users get context-grounded answers from a product knowledge base through voice interactions.",
 
-      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking (500 words, 20-word overlap), Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval with dynamic thresholding, LangGraph routing with query rephrasing and fallback, plus PII redaction, output validation and prompt-injection detection.",
+      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking (500 words, 20-word overlap), Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval with dynamic thresholding, LangGraph conditional routing with query rephrasing and fallback. Built LangGraph multi-agent workflows for customer verification, order enquiries and claims with LLM tool calling to backend APIs. Integrated Whisper, GPT-4 and ElevenLabs for STT, response generation and TTS; implemented PII redaction, structured output validation and prompt-injection detection; used LangSmith for tracing and monitoring.",
 
       flow: [
         "Knowledge documents",
@@ -157,33 +160,27 @@ window.SITE = {
         "Django",
         "LangGraph",
         "ChromaDB",
+        "Sentence Transformers",
         "Whisper",
         "GPT-4",
         "ElevenLabs",
-        "LangSmith"
+        "LangSmith",
+        "Ragas"
       ],
 
-      out: "Processed approximately 100–500 knowledge-base items; evaluated ~5,000 test cases using expected answers and LLM-based scoring, achieving an ~87% average evaluation score. Hindi language support."
+      out: "Achieved 2–3 second average response time and reduced manual customer-support effort by approximately 30%; evaluated ~5,000 test cases using Ragas, achieving ~87% average accuracy."
     },
 
     {
-      name: "AI-Powered Image & Text Search",
+      name: "AI-Powered Semantic Product Search (Text Embeddings)",
       feature: true,
       domain: "Applied AI · Commercial Vehicle Spare-Parts Search",
 
       problem: "Help users discover the right commercial-vehicle spare part without knowing its exact product name or part number.",
 
-      mine: "Implemented separate image and text embedding pipelines with independent vector indexes and similarity search, supporting image, part-number, product-name, category and voice-based discovery.",
+      mine: "Built AI-powered product discovery using text embedding pipelines for part number, product name, category and voice queries, with top-5 similarity retrieval. Containerised the service with Docker and deployed on AWS EC2.",
 
       flow: [
-        "Image input",
-        "Image embedding pipeline",
-        "Image vector index",
-        "Similarity search",
-        "Top-5 results"
-      ],
-
-      flow2: [
         "Text / voice input",
         "Text embedding pipeline",
         "Text vector index",
@@ -194,12 +191,14 @@ window.SITE = {
       stack: [
         "Python",
         "Django",
-        "Image Embeddings",
         "Text Embeddings",
-        "Vector Similarity"
+        "Sentence Transformers",
+        "Vector Similarity",
+        "Docker",
+        "AWS EC2"
       ],
 
-      out: "Returns the top five similarity-based results across image, part-number, product-name, category and voice queries."
+      out: "Returns the top five similarity-based results across part-number, product-name, category and voice queries."
     },
 
     {
@@ -208,7 +207,7 @@ window.SITE = {
 
       problem: "Help developers review code changes efficiently and identify potentially exposed credentials or security-sensitive information.",
 
-      mine: "Independently built the solution using GitHub API integration to retrieve commit diffs and surrounding code context, separate OpenAI workflows for change summaries and security detection, and checks for exposed API keys, tokens, passwords, email credentials and AWS details.",
+      mine: "Independently built the solution using GitHub API integration to retrieve commit diffs and surrounding code context, separate OpenAI workflows for change summaries and security detection, and checks for exposed API keys, tokens, passwords and AWS credentials.",
 
       stack: [
         "Python",
@@ -223,23 +222,25 @@ window.SITE = {
       name: "Enterprise E-Commerce Backend Platform",
       domain: "Backend Engineering · Commercial Vehicle Spare-Parts E-Commerce",
 
-      problem: "Support reliable order processing, notifications and fulfilment workflows for an enterprise spare-parts platform handling 1,000+ daily orders.",
+      problem: "Support reliable order processing, notifications and fulfilment workflows for an enterprise spare-parts platform handling 5,000+ daily orders.",
 
-      mine: "Developed 40+ REST APIs; built FastAPI and Kafka notification services; implemented Redis caching for Order History, Django ORM optimisation, Celery/Redis report exports with AWS S3 presigned downloads, field-sales workflows, shipment tracking and ERP integrations; implemented Keycloak/JWT/OAuth 2.0 authentication.",
+      mine: "Engineered 200+ REST APIs using Python, Django and DRF on AWS RDS PostgreSQL, supporting DSR/MSR, Shiprocket and SAP Grow workflows. Built FastAPI notification services on Apache Kafka handling ~5,000–15,000+ daily notifications; implemented Redis caching, Django ORM optimisation and Celery-based asynchronous reporting/exports with AWS S3 presigned URL downloads; implemented Keycloak authentication with JWT, OAuth 2.0 and OTP verification.",
 
       stack: [
         "Python",
         "Django",
         "DRF",
         "FastAPI",
+        "PostgreSQL",
         "Kafka",
         "Redis",
         "Celery",
         "AWS S3",
+        "AWS RDS",
         "Keycloak"
       ],
 
-      out: "Supported approximately 1,000–10,000 notifications per day alongside order, reporting and fulfilment workflows."
+      out: "Supported 5,000+ daily orders and approximately 5,000–15,000+ daily notifications alongside order, reporting and fulfilment workflows."
     },
 
     {
@@ -248,7 +249,7 @@ window.SITE = {
 
       problem: "Power vehicle tracking, mileage analytics, telemetry processing and subscription workflows across an approximately 18-microservice platform.",
 
-      mine: "Contributed to vehicle, wrapper, subscription and payment services. Developed a vehicle day-wise tracker using GPS processing, Haversine distance calculations, trip/stop identification and map-route data; implemented mileage analytics, incremental telemetry synchronisation, payment gateway integration and role/subscription-based access control.",
+      mine: "Contributed to approximately 18 interconnected Python/Django microservices backed by AWS RDS PostgreSQL, supporting vehicle management, fleet operations, subscriptions and payment workflows. Built vehicle tracking using historical GPS coordinates and the Haversine formula to identify trips and stops and prepare route data for Google Maps visualisation. Implemented role-, site- and subscription-based access control, mileage analytics, incremental telemetry synchronisation and CCAvenue payment gateway integration with encryption/decryption, callbacks and status sync.",
 
       stack: [
         "Python",
@@ -257,19 +258,20 @@ window.SITE = {
         "Redis",
         "GPS",
         "Telemetry",
-        "Payment Integration"
+        "CCAvenue",
+        "Keycloak"
       ],
 
-      out: "Achieved a 20–30% API performance improvement through N+1 query fixes and Django ORM optimisation."
+      out: "Improved API performance by 30–40% by resolving N+1 query issues and optimising database access using Django ORM Subquery and query-level optimisation techniques."
     },
 
     {
-      name: "Enterprise Quality Management System",
+      name: "Intelligent Quality Management System (IQMS)",
       domain: "Backend Engineering · Manufacturing & Quality Management",
 
       problem: "Digitise paper-based vehicle assembly-line inspections, defect reporting and corrective-action workflows.",
 
-      mine: "Built the User Portal backend with 50+ REST APIs, Quality Maker/Checker workflows, a Kafka consumer for vehicle identification data and Swagger/OpenAPI documentation.",
+      mine: "Designed database structures and developed 100+ REST APIs using Python, Django and PostgreSQL for IQMS, supporting assembly-line inspections, defect reporting and corrective-action workflows. Implemented Quality Maker and Quality Checker workflows and an Apache Kafka consumer to ingest manufacturing vehicle information into PostgreSQL; integrated Swagger/OpenAPI documentation.",
 
       stack: [
         "Python",
