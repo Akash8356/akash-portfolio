@@ -14,16 +14,16 @@ window.SITE = {
   ],
 
   // Local PDFs inside assets/documents/ — exact repo filenames
-  resumes: [
-    {
-      title: "AI/ML Engineer",
-      desc: "3.4+ years — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
-      file: "assets/documents/AI_ML_Engineer_Akash_Prajapati.pdf"
-    },
+    resumes: [
     {
       title: "Backend Applied AI Engineer",
       desc: "3.4+ years — Python, Django, DRF, FastAPI, RAG, LangGraph, LLM systems, ChromaDB, Ragas and LangSmith.",
       file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
+    },
+    {
+      title: "AI/ML Engineer",
+      desc: "3.4+ years — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
+      file: "assets/documents/AI_ML_Engineer_Akash_Prajapati.pdf"
     },
     {
       title: "GenAI Engineer",
