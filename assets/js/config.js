@@ -8,13 +8,13 @@ window.SITE = {
 
   roles: [
     "Backend Applied AI Engineer",
+    "AI/ML Engineer",
+    "GenAI Engineer",
     "Python Backend Engineer",
-    "Applied AI Engineer",
-    "GenAI Engineer"
+    "Full-Stack AI Engineer"
   ],
 
-  // Resume order: Backend Applied AI (primary) → Python Backend → GenAI → Full-Stack AI
-  // All files are local inside assets/documents/ — no Google Drive URLs.
+  // Local resumes inside assets/documents/ — exact filenames matching repo
   resumes: [
     {
       title: "Backend Applied AI Engineer",
@@ -22,34 +22,48 @@ window.SITE = {
       file: "assets/documents/Akash_Prajapati_Backend_Applied_AI_Engineer.pdf"
     },
     {
-      title: "Python Backend Engineer",
-      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery and enterprise integrations.",
-      file: "assets/documents/Akash_Prajapati_Python_Backend_Engineer_Resume_14_Nov_2026.pdf"
+      title: "AI/ML Engineer",
+      desc: "3.4+ years experience — Machine Learning, Linear/Logistic Regression, Ridge & Lasso Regularisation, scikit-learn, Train-Test Split, Cross-Validation, Pickle serialisation, RAG and LLM systems.",
+      file: "assets/documents/AI_ML_Engineer_Akash_Prajapati.pdf"
     },
     {
       title: "GenAI Engineer",
       desc: "3.4+ years experience — RAG architecture, LLM applications, LangGraph, tool calling, multi-agent workflows, embeddings, voice AI and LLM evaluation.",
-      file: "assets/documents/Akash_Prajapati_GenAI_Engineer_Resume_14_Nov_2026.pdf"
+      file: "assets/documents/GenAI_Engineer_Akash_Prajapati.pdf"
+    },
+    {
+      title: "Python Backend Engineer",
+      desc: "3.4+ years experience — Python, Django, DRF, FastAPI, REST APIs, microservices, PostgreSQL, Kafka, Redis, Celery, Keycloak and enterprise integrations.",
+      file: "assets/documents/Python_Backend_Engineer_Akash_Prajapati.pdf"
     },
     {
       title: "Full-Stack Developer with AI",
-      desc: "Full-stack development combining Python, Django, REST APIs, React Native, React.js, Redux, mobile integrations and applied AI capabilities.",
+      desc: "Full-stack development combining Python, Django, REST APIs, React Native, React.js, Redux, JavaScript, mobile integrations and applied AI capabilities.",
       file: "assets/documents/Akash_Prajapati_Full_Stack_ai_Resume_14_Nov_2026.pdf"
     }
   ],
 
   skills: {
-    "Programming & Backend": [
-      "Python",
-      "SQL",
-      "Django",
-      "Django REST Framework",
-      "FastAPI",
-      "REST APIs",
-      "Microservices"
+    "Machine Learning & Classical ML": [
+      "Supervised Learning",
+      "Regression",
+      "Classification",
+      "Linear Regression",
+      "Logistic Regression",
+      "Ridge & Lasso Regularisation",
+      "scikit-learn",
+      "Data Preprocessing",
+      "Feature Engineering",
+      "Train-Test Split",
+      "Cross-Validation",
+      "Feature Scaling",
+      "Model Evaluation",
+      "Model Serialisation (Pickle)",
+      "Model Deployment"
     ],
 
-    "Applied AI & GenAI": [
+    "Generative AI & LLM Systems": [
+      "Generative AI",
       "LLMs",
       "RAG",
       "Prompt Engineering",
@@ -60,23 +74,40 @@ window.SITE = {
       "Multi-Agent Systems",
       "LangSmith",
       "Ragas",
-      "Semantic Retrieval",
-      "Sentence Transformers",
-      "Text Embeddings",
-      "ChromaDB",
-      "Whisper",
-      "ElevenLabs",
-      "Guardrails",
       "LLM Evaluation",
+      "Guardrails",
       "PII Redaction",
       "Structured Output Validation",
       "Prompt-Injection Detection"
     ],
 
+    "AI & Semantic Search": [
+      "Semantic Retrieval",
+      "Text Embeddings",
+      "Cosine Similarity",
+      "Query Rewriting",
+      "Recursive Chunking",
+      "Sentence Transformers",
+      "ChromaDB",
+      "Whisper",
+      "ElevenLabs",
+      "Code Summarisation"
+    ],
+
+    "Programming & Backend": [
+      "Python",
+      "SQL",
+      "Django",
+      "Django REST Framework",
+      "FastAPI",
+      "REST APIs",
+      "Microservices",
+      "Django ORM"
+    ],
+
     "Databases & Messaging": [
       "PostgreSQL",
       "Redis",
-      "Django ORM",
       "Celery",
       "Apache Kafka"
     ],
@@ -98,10 +129,12 @@ window.SITE = {
       "AWS S3",
       "AWS RDS",
       "AWS EC2",
-      "Docker"
+      "Docker",
+      "Git",
+      "GitHub"
     ],
 
-    // Kept unchanged as requested — React Native / JavaScript experience
+    // Kept unchanged — React Native / JavaScript experience preserved
     "Frontend & Mobile": [
       "React Native",
       "React.js",
@@ -114,8 +147,6 @@ window.SITE = {
     ],
 
     "Tools & Concepts": [
-      "Git",
-      "GitHub",
       "Swagger/OpenAPI",
       "OOP",
       "Database Design",
@@ -216,6 +247,27 @@ window.SITE = {
       ],
 
       out: "Generates structured reports containing issue descriptions, issue types and severity levels for developer review."
+    },
+
+    {
+      name: "Classical Machine Learning Model Development",
+      domain: "Machine Learning · Supervised Learning & Model Deployment",
+
+      problem: "Practice end-to-end classical ML lifecycle — from preprocessing and training to serialisation and API serving.",
+
+      mine: "Developed and evaluated classical ML models using scikit-learn with train-test splitting, feature scaling and cross-validation. Compared Linear Regression, Logistic Regression, Ridge and Lasso; serialised trained models with Pickle and served predictions through a FastAPI endpoint.",
+
+      stack: [
+        "Python",
+        "scikit-learn",
+        "Linear Regression",
+        "Logistic Regression",
+        "Ridge & Lasso",
+        "Pickle",
+        "FastAPI"
+      ],
+
+      out: "End-to-end ML workflow covering preprocessing, evaluation, Pickle serialisation and API-based model deployment."
     },
 
     {
