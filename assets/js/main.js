@@ -87,7 +87,7 @@
     setTimeout(tick, 500);
   }
 
-  /* ---------- Render Skills (8 cards -> first spans 2 cols => exact 3x3 bento) ---------- */
+  /* ---------- Render Skills ---------- */
   const skillsGrid = $("#skills-grid");
   if (skillsGrid && S.skills && !skillsGrid.dataset.rendered) {
     skillsGrid.dataset.rendered = "1";
@@ -131,7 +131,16 @@
       : S.projects.filter((p) => classifyProject(p) === filter);
 
     projectsGrid.innerHTML = list.map((project, idx) => {
-      const isWide = filter === "all" && idx === 0 ? " is-wide" : "";
+      // In 'all' view: first 2 featured cards span full width, remaining 6 form 3x2 grid
+      // In filtered views: single or 3-item backend list spans first card
+      let isWide = false;
+      if (filter === "all") {
+        isWide = idx === 0 || idx === 1;
+      } else if (list.length === 1) {
+        isWide = true;
+      } else if (filter === "backend" && idx === 0) {
+        isWide = true;
+      }
 
       const flows = [project.flow, project.flow2]
         .filter(Boolean)
@@ -144,10 +153,10 @@
         .join("");
 
       return `
-        <article class="card project-card${project.feature ? " feature-card" : ""}${isWide}">
+        <article class="card project-card${project.feature ? " feature-card" : ""}${isWide ? " is-wide" : ""}">
           <div class="project-top">
             <div class="domain">${project.domain || ""}</div>
-            ${project.feature ? '<span class="tag feature-tag">Featured</span>' : ""}
+            ${project.feature ? `<span class="tag feature-tag">${project.demo ? "Public Demo" : "Production"}</span>` : ""}
           </div>
 
           <h3>${project.name || ""}</h3>
@@ -166,7 +175,7 @@
           ${project.demo ? `
             <div class="btns card-btns">
               <a class="btn btn-primary btn-small" href="${project.demo}" target="_blank" rel="noopener">
-                Try Live Demo
+                Open Interactive Sandbox Demo
               </a>
             </div>
           ` : ""}
@@ -189,7 +198,7 @@
     });
   });
 
-  /* ---------- Render Resumes (5 cards: primary spans 2 cols => exact 2 rows of 3) ---------- */
+  /* ---------- Render Resumes ---------- */
   const resumeGrid = $("#resume-grid");
   if (resumeGrid && Array.isArray(S.resumes) && !resumeGrid.dataset.rendered) {
     resumeGrid.dataset.rendered = "1";

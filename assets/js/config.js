@@ -11,7 +11,6 @@ window.SITE = {
     "GenAI Engineer"
   ],
 
-  // Primary resume first -> Backend Applied AI Engineer
   resumes: [
     {
       title: "Backend Applied AI Engineer",
@@ -40,7 +39,6 @@ window.SITE = {
     }
   ],
 
-  // 8 categories -> exact 3x3 bento on desktop (first card spans 2 cols)
   skills: {
     "Programming & Backend": [
       "Python",
@@ -129,17 +127,17 @@ window.SITE = {
     ]
   },
 
-  // 7 projects -> first featured spans full width, remaining 6 align in 3x2 rows
+  // 8 projects -> 2 wide featured cards + 6 standard = exact balanced bento
   projects: [
     {
-      name: "Veyora Support — AI-Powered Appliance Support (Live Demo)",
+      name: "RAG Voice Assistant & Multi-Agent Support (Enterprise Production)",
       feature: true,
-      domain: "Applied AI · Voice AI, RAG & Multi-Agent Support",
-      demo: "https://veyora-frontend-0zug.onrender.com/",
+      domain: "Applied AI · Enterprise Voice AI, RAG & Multi-Agent Workflows",
+      demo: "",
 
-      problem: "Help customers get context-grounded answers about orders, warranties and claims through natural voice interactions without manual lookup.",
+      problem: "Deliver context-grounded voice and multi-agent support for customer verification, order enquiries and claims inside an enterprise commercial-vehicle e-commerce platform without manual lookup.",
 
-      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking, Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval, LangGraph conditional routing with query rephrasing and fallback. Built LangGraph multi-agent workflows for customer verification, order enquiries and claims with LLM tool calling to backend APIs. Integrated Whisper, GPT-4 and ElevenLabs for STT, response generation and TTS; implemented PII redaction, structured output validation and prompt-injection detection; used LangSmith for tracing and Ragas for evaluation.",
+      mine: "Built backend APIs and an end-to-end RAG pipeline in Python/Django: recursive chunking, Sentence Transformers embeddings, ChromaDB, cosine-similarity retrieval, LangGraph conditional routing with query rephrasing and fallback. Designed LangGraph multi-agent workflows with LLM tool calling to backend APIs. Integrated Whisper, GPT-4 and ElevenLabs for STT, response generation and TTS; implemented PII redaction, structured output validation and prompt-injection detection; used LangSmith for tracing and Ragas for evaluation.",
 
       flow: [
         "Knowledge documents",
@@ -174,7 +172,52 @@ window.SITE = {
         "Ragas"
       ],
 
-      out: "Achieved 2–3 second average response time and reduced manual customer-support effort by approximately 30%; evaluated ~5,000 test cases using Ragas, achieving ~87% average accuracy. Live playground includes 20 customers, 5 products, 21 orders and 19 warranties."
+      out: "Achieved 2–3 second average response time and reduced manual customer-support effort by approximately 30%; evaluated ~5,000 test cases using Ragas, achieving ~87% average accuracy. Production deployment data remains confidential."
+    },
+
+    {
+      name: "Veyora Support — Interactive Voice AI Sandbox (Public Demo)",
+      feature: true,
+      domain: "Applied AI · Public Anonymized Appliance-Support Sandbox",
+      demo: "https://veyora-frontend-0zug.onrender.com/",
+
+      problem: "Provide a public, interactive sandbox to demonstrate the RAG + LangGraph multi-agent voice architecture without exposing confidential enterprise client data.",
+
+      mine: "Adapted the voice RAG architecture to an anonymized appliance-support dataset: Sentence Transformers embeddings in ChromaDB, LangGraph routing and multi-agent tool calling, Whisper STT and ElevenLabs TTS, with PII redaction and response validation.",
+
+      flow: [
+        "Appliance knowledge base",
+        "Recursive chunking",
+        "Sentence Transformers",
+        "ChromaDB",
+        "Semantic retrieval",
+        "LangGraph",
+        "LLM generation",
+        "Output validation"
+      ],
+
+      flow2: [
+        "User audio",
+        "Whisper STT",
+        "RAG pipeline",
+        "LLM generation",
+        "ElevenLabs TTS",
+        "Audio reply"
+      ],
+
+      stack: [
+        "Python",
+        "Django",
+        "LangGraph",
+        "ChromaDB",
+        "Sentence Transformers",
+        "Whisper",
+        "GPT-4",
+        "ElevenLabs",
+        "LangSmith"
+      ],
+
+      out: "Public sandbox playground includes 20 sample customers, 5 products, 21 orders and 19 warranties to test verification, order enquiries and claim workflows. Separate from confidential enterprise production metrics. Free-tier Render hosting may take ~30s on first wake-up."
     },
 
     {
