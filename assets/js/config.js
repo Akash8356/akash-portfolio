@@ -35,7 +35,7 @@ window.SITE = {
     {
       title: "Full-Stack Developer with AI",
       desc: "Full-stack development combining Python, Django, REST APIs, React Native, React.js, Redux, JavaScript, mobile integrations and applied AI capabilities.",
-      file: "assets/documents/Akash_Prajapati_Full_Stack_ai_Resume_14_Nov_2026.pdf"
+      file: "assets/documents/Full_Stack_Developer_Akash_Prajapati.pdf"
     }
   ],
 
